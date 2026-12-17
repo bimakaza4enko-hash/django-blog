@@ -1,0 +1,13 @@
+{% extends 'catalog/base_generic.html' %}
+
+{% block title %}Удаление категории{% endblock %}
+
+{% block content %}
+<h2 class="text-danger">Удаление категории «{{ category.name }}»</h2>
+<p>Внимание! Будут удалены все заявки данной категории. Это действие нельзя отменить.</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Удалить</button>
+    <a href="{% url 'admin_categories' %}" class="btn btn-secondary">Отмена</a>
+</form>
+{% endblock %}

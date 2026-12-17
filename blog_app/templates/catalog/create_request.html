@@ -1,0 +1,28 @@
+{% extends 'catalog/base_generic.html' %}
+
+{% block title %}Создание заявки{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Создание заявки на дизайн интерьера</h2>
+<form method="POST" enctype="multipart/form-data" class="border p-4 rounded">
+    {% csrf_token %}
+    {% if form.errors %}
+        <div class="alert alert-danger">
+            {% for field, errors in form.errors.items %}
+                <strong>{{ field }}:</strong> {{ errors|join:", " }}<br>
+            {% endfor %}
+        </div>
+    {% endif %}
+    {% for field in form %}
+        <div class="form-group">
+            {{ field.label_tag }}
+            {{ field }}
+            {% if field.help_text %}<small class="form-text text-muted">{{ field.help_text }}</small>{% endif %}
+            {% if field.errors %}
+                <small class="text-danger">{{ field.errors|join:", " }}</small>
+            {% endif %}
+        </div>
+    {% endfor %}
+    <button type="submit" class="btn btn-primary">Создать заявку</button>
+</form>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'catalog/base_generic.html' %}
+
+{% block title %}Смена статуса заявки{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Смена статуса заявки «{{ request_obj.title }}»</h2>
+
+<p><strong>Текущий статус:</strong> {{ request_obj.get_status_display }}</p>
+
+{% if request_obj.photo %}
+    <p><strong>Фото помещения:</strong></p>
+    <img src="{{ request_obj.photo.url }}" alt="Помещение" class="img-fluid rounded mb-3" style="max-width: 400px;">
+{% endif %}
+
+<form method="POST" enctype="multipart/form-data" class="border p-4 rounded">
+    {% csrf_token %}
+    {% if form.errors %}
+        <div class="alert alert-danger">
+            {% for field, errors in form.errors.items %}
+                <strong>{{ field|default:'Форма' }}:</strong> {{ errors|join:", " }}<br>
+            {% endfor %}
+        </div>
+    {% endif %}
+    {% for field in form %}
+        <div class="form-group">
+            {{ field.label_tag }}
+            {{ field }}
+            {% if field.errors %}
+                <small class="text-danger">{{ field.errors|join:", " }}</small>
+            {% endif %}
+        </div>
+    {% endfor %}
+    <button type="submit" class="btn btn-primary">Обновить статус</button>
+    <a href="{% url 'admin_requests' %}" class="btn btn-secondary">Отмена</a>
+</form>
+{% endblock %}

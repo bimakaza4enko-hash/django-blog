@@ -1,0 +1,13 @@
+{% extends 'catalog/base_generic.html' %}
+
+{% block title %}Удаление заявки{% endblock %}
+
+{% block content %}
+<h2 class="text-danger">Удаление заявки</h2>
+<p>Вы уверены, что хотите удалить заявку «{{ request_obj.title }}»? Это действие нельзя отменить.</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Удалить</button>
+    <a href="{% url 'profile' %}" class="btn btn-secondary">Отмена</a>
+</form>
+{% endblock %}

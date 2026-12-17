@@ -1,0 +1,51 @@
+{% extends 'catalog/base_generic.html' %}
+
+{% block title %}Заявки — админ{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Управление заявками</h2>
+
+<form method="get" class="form-inline mb-3">
+    <label class="mr-2">Фильтр по статусу:</label>
+    <select name="status" class="form-control mr-2">
+        <option value="">Все</option>
+        <option value="new" {% if status_filter == 'new' %}selected{% endif %}>Новая</option>
+        <option value="in_progress" {% if status_filter == 'in_progress' %}selected{% endif %}>Принято в работу</option>
+        <option value="completed" {% if status_filter == 'completed' %}selected{% endif %}>Выполнено</option>
+    </select>
+    <button type="submit" class="btn btn-outline-primary">Применить</button>
+</form>
+
+<table class="table table-bordered">
+    <thead class="thead-dark">
+        <tr>
+            <th>Дата</th>
+            <th>Заказчик</th>
+            <th>Название</th>
+            <th>Категория</th>
+            <th>Статус</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for req in all_requests %}
+            <tr>
+                <td>{{ req.created_at|date:"d.m.Y H:i" }}</td>
+                <td>{{ req.user.full_name }}</td>
+                <td>{{ req.title }}</td>
+                <td>{{ req.category.name }}</td>
+                <td>{{ req.get_status_display }}</td>
+                <td>
+                    {% if req.status == 'new' %}
+                        <a href="{% url 'admin_change_status' req.pk %}" class="btn btn-warning btn-sm">Сменить статус</a>
+                    {% else %}
+                        <span class="text-muted">Статус изменить нельзя</span>
+                    {% endif %}
+                </td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="6">Заявок нет.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
